@@ -1,0 +1,6 @@
+{
+  "name": "ZARA Customer Intelligence",
+  "description": "Plateforme SaaS académique indépendante d'analyse de l'expérience client à partir de fichiers CSV d'avis : analyse quantitative, sentiment textuel, analyse qualitative et recommandations priorisées.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
