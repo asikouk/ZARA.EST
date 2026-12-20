@@ -43,7 +43,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) => {
-  const { activePage, setActivePage, workflowStatus } = useApp();
+  const { activePage, setActivePage } = useApp();
 
   const handleSelect = (id: PageId) => {
     setActivePage(id);
@@ -53,19 +53,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   const renderContent = () => (
     <div className="flex h-full flex-col bg-[#111214] text-[#E5E7EB] border-r border-white/[0.06]">
       {/* Brand Lockup */}
-      <div className="flex h-[68px] items-center justify-between border-b border-white/[0.07] px-5">
+      <div className="flex h-[64px] items-center justify-between border-b border-white/[0.07] px-5">
         <button
           onClick={() => handleSelect('dashboard')}
           className="flex items-center gap-3 text-left focus:outline-none group"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#111214] font-display text-[13px] font-bold tracking-tight shadow-[0_2px_10px_rgba(255,255,255,0.12)] transition-transform duration-150 group-hover:scale-[1.03]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#111214] font-display text-[13px] font-bold tracking-tight transition-transform duration-150 group-hover:scale-[1.03]">
             Z
           </div>
           <div className="flex flex-col">
-            <span className="font-display text-[15.5px] font-semibold tracking-[0.14em] text-white leading-none whitespace-nowrap">
+            <span className="font-display text-[15px] font-semibold tracking-[0.14em] text-white leading-none whitespace-nowrap">
               ZARA
             </span>
-            <span className="mt-1 text-[10.5px] font-medium tracking-[0.03em] text-[#9CA3AF] whitespace-nowrap">
+            <span className="mt-1 text-[10.5px] font-medium tracking-[0.02em] text-[#9CA3AF] whitespace-nowrap">
               Customer Intelligence
             </span>
           </div>
@@ -81,16 +81,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
       {/* Main Navigation */}
       <nav className="sidebar-scroll flex-1 overflow-y-auto px-3 py-5">
-        <div className="px-3 pb-2.5 text-[11px] font-medium tracking-[0.01em] text-[#717680]">
-          Navigation principale
-        </div>
         <ul className="space-y-1">
           {MAIN_NAV.map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;
-            const showStepHint =
-              (item.id === 'analysis' && workflowStatus === 'validated') ||
-              (item.id === 'import' && workflowStatus === 'empty');
 
             return (
               <li key={item.id}>
@@ -110,22 +104,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                     }`}
                   />
                   <span className="truncate flex-1 text-left">{item.label}</span>
-                  {showStepHint && !isActive && (
-                    <span className="text-[11px] font-normal text-[#60A5FA] shrink-0">
-                      À faire
-                    </span>
-                  )}
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <div className="my-6 border-t border-white/[0.07]" />
+        <div className="my-5 border-t border-white/[0.07]" />
 
-        <div className="px-3 pb-2.5 text-[11px] font-medium tracking-[0.01em] text-[#717680]">
-          Espace de travail
-        </div>
         <ul className="space-y-1">
           {SECONDARY_NAV.map((item) => {
             const Icon = item.icon;
@@ -154,11 +140,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
           })}
         </ul>
       </nav>
-
-      {/* Honest Academic Disclaimer Footer */}
-      <div className="border-t border-white/[0.07] px-5 py-4 text-[11px] leading-relaxed text-[#717680]">
-        Projet académique indépendant. Non affilié à ZARA ni au groupe Inditex.
-      </div>
     </div>
   );
 

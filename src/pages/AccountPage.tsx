@@ -51,12 +51,9 @@ export const AccountPage: React.FC = () => {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
-          Compte et profil utilisateur
+        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
+          Compte
         </h2>
-        <p className="mt-1 text-[13.5px] text-[#6B7280]">
-          Personnalisez les informations affichées dans votre espace de travail et vos rapports.
-        </p>
       </div>
 
       {/* Profile Header */}

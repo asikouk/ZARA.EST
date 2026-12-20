@@ -208,12 +208,11 @@ export const RecommendationsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
-            Recommandations stratégiques et opportunités
+          <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
+            Recommandations et opportunités
           </h2>
-          <p className="mt-1 text-[13.5px] text-[#6B7280]">
-            Plan d’action structuré fondé exclusivement sur les preuves observées dans «{' '}
-            {analysisResult.fileName} ». Les causes évoquées sont explicitement formulées comme des hypothèses à valider terrain.
+          <p className="mt-0.5 text-[13px] text-[#6B7280]">
+            {analysisResult.fileName}
           </p>
         </div>
 

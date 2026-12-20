@@ -64,13 +64,9 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
-          Rapports et historique des analyses
+        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
+          Rapports et historique
         </h2>
-        <p className="mt-1 text-[13.5px] text-[#6B7280]">
-          Exportez les résultats réels de l’analyse active au format PDF, Excel ou CSV, et consultez
-          l’historique local de vos exécutions.
-        </p>
       </div>
 
       {/* Export Cards */}

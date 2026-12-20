@@ -114,13 +114,9 @@ export const QualitativePage: React.FC = () => {
       <section className="rounded-xl border border-[#E5E7EB] bg-white p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="font-display text-[15px] font-semibold text-[#141517]">
-              Nuage de mots global interactif
+            <h3 className="font-display text-[15px] font-semibold text-[#111214]">
+              Nuage de mots interactif
             </h3>
-            <p className="mt-0.5 text-[12.5px] text-[#6B7280]">
-              La taille est proportionnelle à la fréquence. Cliquez sur un mot pour afficher les
-              commentaires clients associés.
-            </p>
           </div>
           <div className="flex items-center gap-4 text-[12px] text-[#6B7280] shrink-0">
             <span className="inline-flex items-center gap-1.5">

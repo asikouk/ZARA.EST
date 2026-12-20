@@ -225,12 +225,9 @@ export const ImportPage: React.FC = () => {
       {/* Page Heading */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111214]">
+          <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
             Importer vos avis clients
           </h2>
-          <p className="mt-1 text-[13.5px] text-[#6B7280]">
-            Sélectionnez votre mode d’importation, déposez votre fichier puis validez avant de lancer l’analyse.
-          </p>
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
           <button
@@ -295,9 +292,6 @@ export const ImportPage: React.FC = () => {
               <h3 className="mt-2 font-display text-[17px] font-semibold text-[#111214]">
                 Importer un fichier déjà préparé
               </h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
-                Importez directement votre fichier d’avis clients pour commencer l’analyse.
-              </p>
             </div>
             <div className="mt-5 flex items-center justify-between pt-3.5 border-t border-[#F3F4F6]">
               <span className="text-[12px] text-[#6B7280]">Démarrage rapide</span>
@@ -354,9 +348,6 @@ export const ImportPage: React.FC = () => {
               <h3 className="mt-2 font-display text-[17px] font-semibold text-[#111214]">
                 Importer un fichier à préparer
               </h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
-                Importez vos avis clients et vérifiez leur qualité avant de lancer l’analyse.
-              </p>
             </div>
             <div className="mt-5 flex items-center justify-between pt-3.5 border-t border-[#F3F4F6]">
               <span className="text-[12px] text-[#6B7280]">Vérification guidée</span>

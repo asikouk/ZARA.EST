@@ -11,12 +11,9 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
-          Paramètres de la plateforme
+        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
+          Paramètres
         </h2>
-        <p className="mt-1 text-[13.5px] text-[#6B7280]">
-          Configurez vos préférences de préparation des fichiers, d’analyse des opinions et d’historique.
-        </p>
       </div>
 
       {/* Analysis Preferences */}

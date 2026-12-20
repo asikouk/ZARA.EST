@@ -117,15 +117,14 @@ export const ResultsPage: React.FC = () => {
       {/* Header + Filter Controls */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
+          <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
             Résultats consolidés
           </h2>
-          <p className="mt-1 text-[13.5px] text-[#6B7280]">
-            Synthèse cohérente des quatre analyses sur{' '}
-            <span className="font-mono tabular-nums font-medium text-[#141517]">
+          <p className="mt-0.5 text-[13px] text-[#6B7280]">
+            <span className="font-mono tabular-nums font-medium text-[#111214]">
               {formatNumber(filteredReviews.length)}
             </span>{' '}
-            avis {isFiltered ? '(sélection filtrée)' : `(${analysisResult.fileName})`}.
+            avis {isFiltered ? '(sélection filtrée)' : `· ${analysisResult.fileName}`}
           </p>
         </div>
 

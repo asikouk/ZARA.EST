@@ -7,12 +7,9 @@ export const HelpPage: React.FC = () => {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#141517]">
-          Aide et guide d’utilisation
+        <h2 className="font-display text-[20px] font-semibold tracking-[-0.015em] text-[#111214]">
+          Aide / Support
         </h2>
-        <p className="mt-1 text-[13.5px] text-[#6B7280]">
-          Guide simple pour importer vos avis clients, lire vos indicateurs et partager vos rapports.
-        </p>
       </div>
 
       {/* Academic Notice */}

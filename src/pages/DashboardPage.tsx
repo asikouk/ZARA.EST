@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
   MessageSquareText,
   SmilePlus,
@@ -10,10 +11,10 @@ import {
   ThumbsUp,
   Upload,
   Gauge,
-  Info,
   Lightbulb,
   Layers,
   CheckCircle2,
+  Database,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -91,145 +92,124 @@ export const DashboardPage: React.FC = () => {
           ? { label: 'Finaliser la validation', page: 'import' as const }
           : { label: 'Importer un fichier', page: 'import' as const };
 
+    const reviewCount = validatedDataset
+      ? validatedDataset.validRows.length
+      : rawDataset
+        ? rawDataset.rows.length
+        : 0;
+
+    const modules = [
+      {
+        title: 'Analyse quantitative',
+        page: 'results' as const,
+        icon: BarChart3,
+      },
+      {
+        title: 'Analyse des sentiments',
+        page: 'results' as const,
+        icon: SmilePlus,
+      },
+      {
+        title: 'Analyse qualitative',
+        page: 'qualitative' as const,
+        icon: MessageSquareText,
+      },
+      {
+        title: 'Recommandations',
+        page: 'recommendations' as const,
+        icon: Lightbulb,
+      },
+    ];
+
     return (
-      <div className="space-y-8">
-        <WorkflowStepper />
-
-        {/* Fashion-inspired Executive Hero Split */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_2px_12px_rgba(16,24,40,0.04)]">
-          <div className="lg:col-span-6 flex flex-col justify-between p-8 sm:p-11">
-            <div>
-              <div className="text-[12px] font-medium text-[#6B7280]">
-                Intelligence client mode & retail · Projet académique indépendant
-              </div>
-              <h2 className="mt-3 font-display text-[30px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#111214] [text-wrap:balance]">
-                L’élégance de la donnée au service de l’expérience client.
-              </h2>
-              <p className="mt-4 text-[14.5px] leading-relaxed text-[#4B5563] max-w-[54ch]">
-                Importez votre fichier d’avis clients (déjà préparé ou à préparer) pour révéler la
-                tonalité des retours, les sujets déterminants et des recommandations concrètes, prêtes à présenter.
-              </p>
-
-              {rawDataset && (
-                <div className="mt-6 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-[13px] text-[#374151]">
-                  <span className="font-medium text-[#111214]">Fichier actif :</span>{' '}
-                  {rawDataset.fileName} ·{' '}
-                  <span className="font-mono tabular-nums">
-                    {formatNumber(
-                      validatedDataset ? validatedDataset.validRows.length : rawDataset.rows.length
-                    )}
-                  </span>{' '}
-                  {validatedDataset ? 'avis validés prêts à analyser' : 'lignes à valider'}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+      <div className="space-y-6">
+        {/* Main Hero */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
+          <div className="lg:col-span-8 flex flex-col justify-center px-8 py-9 sm:px-10 sm:py-11">
+            <h2 className="font-display text-[26px] sm:text-[32px] font-semibold tracking-[0.06em] leading-[1.15] text-[#111214]">
+              ZARA CUSTOMER INTELLIGENCE
+            </h2>
+            <p className="mt-3 text-[15px] text-[#4B5563]">
+              Un espace professionnel dédié à l’analyse de l’expérience client.
+            </p>
+            <div className="mt-7">
               <button
                 onClick={() => setActivePage(primaryCta.page)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#111214] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_4px_14px_rgba(17,18,20,0.18)] hover:bg-[#24262B] transition-all duration-150 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#111214] px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_2px_10px_rgba(17,18,20,0.14)] hover:bg-[#24262B] transition-colors whitespace-nowrap"
               >
                 {workflowStatus === 'empty' && <Upload className="h-4 w-4" />}
                 <span>{primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <button
-                onClick={() => setActivePage('help')}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-[13.5px] font-medium text-[#374151] hover:bg-[#F9FAFB] transition-colors whitespace-nowrap"
-              >
-                Guide et formats acceptés
-              </button>
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[280px] lg:min-h-[410px] bg-[#ECEEF1] border-t lg:border-t-0 lg:border-l border-[#E5E7EB]">
+          <div className="lg:col-span-4 relative h-[180px] lg:h-auto lg:min-h-[210px] bg-[#ECEEF1] border-t lg:border-t-0 lg:border-l border-[#E5E7EB]">
             {!heroError ? (
               <img
                 src={HERO_IMAGE}
-                alt="Composition éditoriale minimaliste mêlant textile mode et géométrie analytique"
+                alt="ZARA Customer Intelligence"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroError(true)}
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center p-10 bg-[#F3F4F6]">
-                <BarChart3 className="h-14 w-14 text-[#9CA3AF]" />
+              <div className="flex h-full w-full items-center justify-center bg-[#F3F4F6]">
+                <BarChart3 className="h-10 w-10 text-[#9CA3AF]" />
               </div>
             )}
           </div>
         </section>
 
-        {/* Four Complementary Analyses Strip */}
-        <section>
-          <h3 className="font-display text-[15.5px] font-semibold text-[#111214] mb-3.5">
-            Quatre analyses complémentaires, claires et défendables à l’oral
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                num: '01',
-                title: 'Analyse quantitative',
-                desc: 'Notes sur 5, fréquences, moyennes et répartitions par catégorie ou département.',
-                icon: BarChart3,
-              },
-              {
-                num: '02',
-                title: 'Analyse des sentiments',
-                desc: 'Polarité positive, négative et neutre calculée depuis le texte réel et indicateur NSS.',
-                icon: SmilePlus,
-              },
-              {
-                num: '03',
-                title: 'Analyse qualitative',
-                desc: 'Nuage de mots, Top 10 fréquences, principaux thèmes et classement des problèmes.',
-                icon: MessageSquareText,
-              },
-              {
-                num: '04',
-                title: 'Recommandations',
-                desc: 'Constats, preuves chiffrées, actions concrètes et niveaux de priorité.',
-                icon: Lightbulb,
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.num}
-                  className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.03)] transition-all duration-200 hover:-translate-y-[1px] hover:shadow-[0_8px_22px_rgba(16,24,40,0.05)]"
-                >
-                  <div className="flex items-center justify-between text-[#6B7280]">
-                    <span className="font-mono text-[12px] font-medium tabular-nums">
-                      {item.num}
-                    </span>
-                    <Icon className="h-4 w-4 text-[#4B5563]" />
-                  </div>
-                  <h4 className="mt-3 font-display text-[14.5px] font-semibold text-[#111214]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
+        {/* Dataset Status Strip */}
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white px-5 py-3.5 text-[13px] shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+          <div className="flex items-center gap-2.5 text-[#4B5563] min-w-0">
+            <Database className="h-4 w-4 text-[#9CA3AF] shrink-0" />
+            {rawDataset ? (
+              <span className="truncate">
+                <span className="font-medium text-[#111214]">{rawDataset.fileName}</span>
+                <span className="mx-2 text-[#D1D5DB]" aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums text-[#374151]">
+                  {formatNumber(reviewCount)} avis disponibles
+                </span>
+              </span>
+            ) : (
+              <span className="text-[#6B7280]">Aucun dataset importé</span>
+            )}
           </div>
+          {rawDataset && (
+            <button
+              onClick={() => setActivePage(primaryCta.page)}
+              className="text-[12.5px] font-medium text-[#111214] hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0"
+            >
+              Ouvrir →
+            </button>
+          )}
         </section>
 
-        {/* Data Integrity Banner */}
-        <section className="rounded-xl border border-[#E5E7EB] bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <Info className="mt-0.5 h-4 w-4 text-[#2563EB] shrink-0" />
-            <p className="text-[13px] leading-relaxed text-[#4B5563]">
-              Aucun avis fictif n’est affiché. Tous les indicateurs, graphiques et recommandations sont
-              calculés uniquement à partir du fichier que vous importez.
-            </p>
-          </div>
-          <button
-            onClick={() => setActivePage('import')}
-            className="text-[13px] font-medium text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0 self-start sm:self-center"
-          >
-            Importer un fichier →
-          </button>
+        {/* Four Main Modules */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {modules.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => setActivePage(item.page)}
+                className="group flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left shadow-[0_1px_2px_rgba(16,24,40,0.03)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[#D1D5DB] hover:shadow-[0_6px_18px_rgba(16,24,40,0.05)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3F4F6] text-[#111214] transition-colors group-hover:bg-[#111214] group-hover:text-white">
+                    <Icon className="h-[18px] w-[18px]" />
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-[#9CA3AF] transition-colors group-hover:text-[#111214]" />
+                </div>
+                <span className="mt-5 font-display text-[14.5px] font-semibold text-[#111214]">
+                  {item.title}
+                </span>
+              </button>
+            );
+          })}
         </section>
       </div>
     );
@@ -570,9 +550,6 @@ export const DashboardPage: React.FC = () => {
                     ? 'division'
                     : 'catégorie'}
               </h3>
-              <p className="text-[12.5px] text-[#6B7280]">
-                Analyse comparative issue des colonnes disponibles dans votre jeu de données.
-              </p>
             </div>
 
             {availableDimensions.length >= 2 && (
@@ -600,9 +577,6 @@ export const DashboardPage: React.FC = () => {
               <h4 className="font-display text-[14.5px] font-semibold text-[#111214]">
                 Taux de sentiment positif (%)
               </h4>
-              <p className="mt-0.5 text-[12px] text-[#6B7280]">
-                Comparaison horizontale des segments les plus volumineux.
-              </p>
               <div className="mt-4 h-[270px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -654,9 +628,6 @@ export const DashboardPage: React.FC = () => {
               <h4 className="font-display text-[14.5px] font-semibold text-[#111214]">
                 Répartition empilée (Positif / Neutre / Négatif)
               </h4>
-              <p className="mt-0.5 text-[12px] text-[#6B7280]">
-                Proportion exacte d’avis positifs, neutres et négatifs sur chaque segment.
-              </p>
               <div className="mt-4 h-[270px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -751,9 +722,6 @@ export const DashboardPage: React.FC = () => {
             <h3 className="font-display text-[15.5px] font-semibold text-[#111214]">
               Top 5 des aspects les plus mentionnés
             </h3>
-            <p className="mt-0.5 text-[12.5px] text-[#6B7280]">
-              Commentaires uniques, mentions totales, répartition des sentiments et Retail Aspect Sentiment Score (−100 à +100).
-            </p>
           </div>
           <button
             onClick={() => setActivePage('results')}
@@ -828,9 +796,6 @@ export const DashboardPage: React.FC = () => {
             <h3 className="font-display text-[15.5px] font-semibold text-[#111214]">
               Enseignements clés
             </h3>
-            <p className="text-[12.5px] text-[#6B7280]">
-              Synthèse directe des faits marquants calculés sur le dataset actif.
-            </p>
           </div>
           <button
             onClick={() => setActivePage('recommendations')}
